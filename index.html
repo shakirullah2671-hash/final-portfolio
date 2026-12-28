@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shakir Ullah — Software Engineering Portfolio</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Shakir Ullah, a Software Engineering student at the University of Peshawar passionate about Artificial Intelligence, coding, and cybersecurity."
+    />
+    <meta
+      name="keywords"
+      content="Shakir Ullah, Software Engineering, University of Peshawar, Artificial Intelligence, Cybersecurity, Developer Portfolio"
+    />
+    <meta name="author" content="Shakir Ullah" />
+    <meta name="theme-color" content="#050a14" />
+
+    <!-- OpenGraph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shakir Ullah" />
+    <meta property="og:title" content="Shakir Ullah — Software Engineering Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore the portfolio of Shakir Ullah, Software Engineering student at the University of Peshawar focused on AI, coding, and cybersecurity."
+    />
+    <meta property="og:image" content="./images/profile.jpg" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shakir Ullah — Software Engineering Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Software Engineering student at the University of Peshawar passionate about Artificial Intelligence, coding, and cybersecurity."
+    />
+    <meta name="twitter:image" content="./images/profile.jpg" />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shakir Ullah",
+        "image": "./images/profile.jpg",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Peshawar"
+        },
+        "knowsAbout": ["Software Engineering", "Artificial Intelligence", "Cybersecurity"]
+      }
+    </script>
+
+    <!-- Google Fonts: Outfit (display), Plus Jakarta Sans (body), JetBrains Mono (tech details) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved theme before paint to prevent flicker -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio-theme");
+          if (saved === "light") {
+            document.documentElement.setAttribute("data-theme", "light");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Custom JavaScript (deferred so HTML parses without blocking) -->
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <!-- Accessibility Skip Link -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ======================== NAVBAR ======================== -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-inner">
+        <!-- Zone 1: Single-line Brand Wordmark -->
+        <a href="#hero" class="brand-mark">Shakir Ullah</a>
+
+        <!-- Zone 2: Desktop Navigation Links -->
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Theme Switch + Single Primary Action + Mobile Menu Trigger -->
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to light background"
+            aria-pressed="false"
+            title="Switch background theme"
+          >
+            <svg class="theme-icon icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <a href="#contact" class="btn btn-nav">Contact Me</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="menu-line" aria-hidden="true"></span>
+            <span class="menu-line" aria-hidden="true"></span>
+            <span class="menu-line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-menu-inner">
+          <a href="#about" class="mobile-nav-link">About</a>
+          <a href="#skills" class="mobile-nav-link">Skills</a>
+          <a href="#projects" class="mobile-nav-link">Projects</a>
+          <a href="#education" class="mobile-nav-link">Education</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- ======================== HERO ======================== -->
+      <section class="hero-section" id="hero" aria-labelledby="hero-heading">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="hero-kicker">Software Engineering · University of Peshawar</p>
+            <h1 class="hero-title" id="hero-heading">Hi, I’m Shakir Ullah</h1>
+
+            <p class="hero-role" aria-live="polite">
+              <span class="role-static sr-only">Software Engineer, AI Enthusiast, Cybersecurity Learner</span>
+              <span class="role-typed" id="typed-role" aria-hidden="true">Software Engineer</span>
+              <span class="typing-caret" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-lead">
+              Exploring how clean code, artificial intelligence, and security fundamentals come
+              together to build reliable, forward-looking software.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary">View My Work</a>
+              <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            </div>
+
+            <div class="hero-meta-strip" aria-label="Core profile details">
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Field</span>
+                <span class="hero-meta-value">Software Engineering</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Institution</span>
+                <span class="hero-meta-value">University of Peshawar</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-label">Focus</span>
+                <span class="hero-meta-value">AI · Coding · Cybersecurity</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-visual hero-portrait-visual">
+            <div class="portrait-backdrop" aria-hidden="true"></div>
+            <div class="portrait-mat">
+              <div
+                class="media-frame hero-portrait-frame"
+                data-fallback-label="Shakir Ullah"
+              >
+                <img
+                  src="./images/profile.jpg"
+                  alt="Portrait photo of Shakir Ullah wearing a dark crew-neck shirt"
+                  width="540"
+                  height="720"
+                  fetchpriority="high"
+                  decoding="sync"
+                />
+                <div class="portrait-scrim" aria-hidden="true"></div>
+              </div>
+            </div>
+            <figcaption class="hero-visual-caption portrait-caption">
+              <span class="portrait-caption-name">Shakir Ullah</span>
+              <span class="portrait-caption-sep" aria-hidden="true">·</span>
+              <span>Software Engineering</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ======================== ABOUT ======================== -->
+      <section class="section reveal" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-index">01 · About</p>
+            <h2 class="section-title hover-sweep" id="about-heading">About Me</h2>
+            <p class="section-subtitle">
+              A closer look at my academic background, engineering mindset, and the technical
+              disciplines that drive my work.
+            </p>
+          </header>
+
+          <div class="about-bento">
+            <!-- Primary Editorial Statement Card -->
+            <article class="card about-statement-card reveal">
+              <div class="about-statement-head">
+                <span class="about-monogram" aria-hidden="true">SU</span>
+                <div class="about-identity">
+                  <p class="about-name hover-glide">Shakir Ullah</p>
+                  <p class="about-sub">Software Engineering · University of Peshawar</p>
+                </div>
+              </div>
+
+              <h3 class="about-pull-quote hover-sweep">
+                Building thoughtful software where intelligent design meets security fundamentals.
+              </h3>
+
+              <p class="about-body-text">
+                I’m a Software Engineering student at the University of Peshawar focused on turning
+                ideas into dependable, well-structured digital systems. I learn best by building—
+                from designing practical applications like management systems to exploring
+                penetration testing workflows and modern artificial intelligence.
+              </p>
+
+              <p class="placeholder-note">
+                Placeholder: Customize this paragraph anytime with your personal goals or current
+                academic focus.
+              </p>
+            </article>
+
+            <!-- Three Core Discipline Pillars -->
+            <div class="about-pillars">
+              <article class="card pillar-card reveal">
+                <div class="pillar-head">
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1l-3 5-3-5H8a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"></path>
+                      <circle cx="9.5" cy="10.5" r="0.8" fill="currentColor"></circle>
+                      <circle cx="14.5" cy="10.5" r="0.8" fill="currentColor"></circle>
+                    </svg>
+                  </span>
+                  <h3 class="pillar-title hover-glide">Artificial Intelligence</h3>
+                </div>
+                <p class="pillar-text">
+                  Exploring how intelligent models and automated reasoning can turn raw data into
+                  useful tools—especially where AI strengthens modern software and defense.
+                </p>
+              </article>
+
+              <article class="card pillar-card reveal">
+                <div class="pillar-head">
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </span>
+                  <h3 class="pillar-title hover-glide">Software Engineering</h3>
+                </div>
+                <p class="pillar-text">
+                  Writing clean, readable code and structuring scalable architectures for practical
+                  everyday systems with maintainable foundations.
+                </p>
+              </article>
+
+              <article class="card pillar-card reveal">
+                <div class="pillar-head">
+                  <span class="pillar-icon accent-green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                  </span>
+                  <h3 class="pillar-title hover-glide">Cybersecurity</h3>
+                </div>
+                <p class="pillar-text">
+                  Practicing penetration testing design, threat modeling, and defensive thinking so
+                  security is engineered in from the very first line.
+                </p>
+              </article>
+            </div>
+
+            <!-- Horizontal Quick-Profile Ribbon -->
+            <dl class="about-ribbon reveal">
+              <div class="ribbon-item">
+                <dt>Institution</dt>
+                <dd class="hover-glide">University of Peshawar</dd>
+              </div>
+              <div class="ribbon-item">
+                <dt>Discipline</dt>
+                <dd class="hover-glide">Software Engineering</dd>
+              </div>
+              <div class="ribbon-item">
+                <dt>Core Focus</dt>
+                <dd class="hover-glide">AI · Coding · Cybersecurity</dd>
+              </div>
+              <div class="ribbon-item">
+                <dt>Direct Contact</dt>
+                <dd class="mono-text tabular hover-glide">03322483314</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== SKILLS ======================== -->
+      <section class="section section-alt reveal" id="skills" aria-labelledby="skills-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-index">02 · Skills</p>
+            <h2 class="section-title hover-sweep" id="skills-heading">Skills & Focus Areas</h2>
+            <p class="section-subtitle">
+              Placeholder entries are marked clearly below—replace each item with the specific
+              languages, libraries, and tools you use.
+            </p>
+          </header>
+
+          <div class="skills-grid">
+            <article class="card skill-card reveal">
+              <div class="skill-card-head">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <h3 class="card-title hover-glide">Programming</h3>
+              </div>
+              <p class="card-text">Core languages and software development foundations.</p>
+              <ul class="skill-list">
+                <li>[Placeholder: Primary language]</li>
+                <li>[Placeholder: Secondary language]</li>
+                <li>[Placeholder: Web / scripting stack]</li>
+                <li>[Placeholder: Data structures / OOP]</li>
+              </ul>
+            </article>
+
+            <article class="card skill-card reveal">
+              <div class="skill-card-head">
+                <span class="skill-icon accent-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3h-1l-3 5-3-5H8a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"></path>
+                    <circle cx="9.5" cy="10.5" r="0.75" fill="currentColor"></circle>
+                    <circle cx="14.5" cy="10.5" r="0.75" fill="currentColor"></circle>
+                  </svg>
+                </span>
+                <h3 class="card-title hover-glide">AI</h3>
+              </div>
+              <p class="card-text">Artificial intelligence concepts and model experimentation.</p>
+              <ul class="skill-list">
+                <li>[Placeholder: AI / ML library]</li>
+                <li>[Placeholder: Data analysis tool]</li>
+                <li>[Placeholder: Prompting / APIs]</li>
+                <li>[Placeholder: Current AI topic]</li>
+              </ul>
+            </article>
+
+            <article class="card skill-card reveal">
+              <div class="skill-card-head">
+                <span class="skill-icon accent-green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title hover-glide">Cybersecurity</h3>
+              </div>
+              <p class="card-text">Security fundamentals and defensive learning areas.</p>
+              <ul class="skill-list">
+                <li>[Placeholder: Networking basics]</li>
+                <li>[Placeholder: Web security topic]</li>
+                <li>[Placeholder: Linux / command line]</li>
+                <li>[Placeholder: Security practice lab]</li>
+              </ul>
+            </article>
+
+            <article class="card skill-card reveal">
+              <div class="skill-card-head">
+                <span class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                  </svg>
+                </span>
+                <h3 class="card-title hover-glide">Tools</h3>
+              </div>
+              <p class="card-text">Daily developer workflow and collaboration environment.</p>
+              <ul class="skill-list">
+                <li>[Placeholder: Version control, e.g. Git]</li>
+                <li>[Placeholder: Code editor / IDE]</li>
+                <li>[Placeholder: Terminal / OS]</li>
+                <li>[Placeholder: Deployment platform]</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== PROJECTS ======================== -->
+      <section class="section reveal" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-index">03 · Projects</p>
+            <h2 class="section-title hover-sweep" id="projects-heading">Selected Projects</h2>
+            <p class="section-subtitle">
+              Featuring projects you shared alongside a suggested AI concept bridging AI and
+              cybersecurity. Replace the placeholder GitHub URLs and stack details with your real
+              repositories.
+            </p>
+          </header>
+
+          <div class="projects-grid">
+            <!-- Project Card 1: Penetration Testing Design -->
+            <article class="card project-card reveal">
+              <div class="media-frame project-media" data-fallback-label="Penetration Testing Design">
+                <img
+                  src="./images/project-security.jpg"
+                  alt="Interlocking dark geometric hexagon layers with emerald highlights representing penetration testing and cybersecurity design"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="project-body">
+                <p class="project-kicker">Cybersecurity · Design</p>
+                <h3 class="card-title hover-glide">Penetration Testing Design</h3>
+                <p class="card-text">
+                  A structured penetration testing plan and assessment architecture covering scope
+                  definition, threat modeling, vulnerability analysis stages, and clear security
+                  reporting workflows.
+                </p>
+                <p class="project-tech">Security Design · Threat Modeling · [Add tools used]</p>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/your-username/penetration-testing-design"
+                    class="inline-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View Penetration Testing Design on GitHub (placeholder link, opens in new tab)"
+                  >
+                    <span>GitHub Repository</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project Card 2: School Management System -->
+            <article class="card project-card reveal">
+              <div class="media-frame project-media" data-fallback-label="School Management System">
+                <img
+                  src="./images/project-school.jpg"
+                  alt="Isometric layered glass architectural planes representing structured software architecture for a school management system"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="project-body">
+                <p class="project-kicker">Software Engineering · System</p>
+                <h3 class="card-title hover-glide">School Management System</h3>
+                <p class="card-text">
+                  An organized management application designed to coordinate core school operations
+                  including student profiles, attendance records, class schedules, and
+                  administrative tasks.
+                </p>
+                <p class="project-tech">System Design · Database · [Add stack used]</p>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/your-username/school-management-system"
+                    class="inline-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View School Management System on GitHub (placeholder link, opens in new tab)"
+                  >
+                    <span>GitHub Repository</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project Card 3: AI Concept -->
+            <article class="card project-card reveal">
+              <div class="media-frame project-media" data-fallback-label="AI Phishing & Log Analyzer">
+                <img
+                  src="./images/project-ai.jpg"
+                  alt="Abstract geometric glass neural network lattice representing artificial intelligence and automated security analysis"
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="project-body">
+                <p class="project-kicker">Artificial Intelligence · Suggested Concept</p>
+                <h3 class="card-title hover-glide">AI Phishing & Security Log Analyzer</h3>
+                <p class="card-text">
+                  A suggested AI-powered project concept combining NLP and machine learning to flag
+                  suspicious messages, classify security alerts, and generate clear defensive
+                  summaries.
+                </p>
+                <p class="project-tech">Python · Machine Learning · NLP · [Customize stack]</p>
+                <div class="project-links">
+                  <a
+                    href="https://github.com/your-username/ai-phishing-log-analyzer"
+                    class="inline-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View AI Phishing and Security Log Analyzer on GitHub (placeholder link, opens in new tab)"
+                  >
+                    <span>GitHub Repository</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== EDUCATION ======================== -->
+      <section class="section section-alt reveal" id="education" aria-labelledby="education-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-index">04 · Education</p>
+            <h2 class="section-title hover-sweep" id="education-heading">Education</h2>
+          </header>
+
+          <article class="card education-card reveal">
+            <div class="education-top">
+              <div>
+                <h3 class="education-degree">Software Engineering</h3>
+                <p class="education-school">University of Peshawar</p>
+              </div>
+              <p class="education-date mono-text">[Start Year – Expected Year]</p>
+            </div>
+            <p class="card-text education-details">
+              [Placeholder: Add your exact degree title (for example, BS Software Engineering),
+              relevant coursework, academic interests, or university societies you take part in.]
+            </p>
+            <p class="education-meta">
+              Focus areas: Artificial Intelligence · Coding · Cybersecurity
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ======================== CONTACT ======================== -->
+      <section class="section reveal" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-index">05 · Contact</p>
+            <h2 class="section-title hover-sweep" id="contact-heading">Get in Touch</h2>
+            <p class="section-subtitle">
+              Want to collaborate, discuss technology, or connect? Send a message on WhatsApp or
+              reach out through the links below.
+            </p>
+          </header>
+
+          <div class="contact-layout">
+            <div class="card contact-primary-card reveal">
+              <p class="contact-kicker">Direct Message</p>
+              <h3 class="card-title hover-glide">Message on WhatsApp</h3>
+              <p class="card-text">
+                Start a conversation directly at <span class="mono-text tabular">03322483314</span>.
+              </p>
+              <div class="contact-actions">
+                <a
+                  href="https://wa.me/923322483314?text=Hello%20Shakir%2C%20I%20saw%20your%20portfolio"
+                  class="btn btn-whatsapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.49-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.84-9.9 9.84Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34Z"></path>
+                  </svg>
+                  <span>Chat on WhatsApp</span>
+                </a>
+
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  id="copy-phone-btn"
+                  data-phone="03322483314"
+                >
+                  Copy Number
+                </button>
+              </div>
+              <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="contact-links-grid">
+              <a href="mailto:your-email@example.com" class="card contact-link-card reveal">
+                <div class="contact-link-meta">
+                  <span class="contact-label">Email · Placeholder</span>
+                  <span class="contact-value mono-text">[your-email@example.com]</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+
+              <a
+                href="https://github.com/your-username"
+                class="card contact-link-card reveal"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-link-meta">
+                  <span class="contact-label">GitHub · Placeholder</span>
+                  <span class="contact-value mono-text">[github.com/your-username]</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+
+              <a
+                href="https://linkedin.com/in/your-username"
+                class="card contact-link-card reveal"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div class="contact-link-meta">
+                  <span class="contact-label">LinkedIn · Placeholder</span>
+                  <span class="contact-value mono-text">[linkedin.com/in/your-username]</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================== FOOTER ======================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="current-year">2026</span> Shakir Ullah. All rights reserved.</p>
+        <a href="#hero" class="footer-top-link">Back to top</a>
+      </div>
+    </footer>
+
+    <!-- ======================== FLOATING WHATSAPP BUTTON ======================== -->
+    <a
+      href="https://wa.me/923322483314?text=Hello%20Shakir%2C%20I%20saw%20your%20portfolio"
+      class="whatsapp-fab"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Shakir Ullah on WhatsApp (opens in a new tab)"
+      title="Chat on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.49-8.41ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.84-9.9 9.84Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34Z"></path>
+      </svg>
+    </a>
+  </body>
+</html>
